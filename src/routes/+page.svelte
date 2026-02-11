@@ -17,8 +17,8 @@
   }
   onMount(fetchData);
 </script>
-
-	<Table>
+<div>
+  	<Table>
   <TableHead>
     <TableHeadCell>Email</TableHeadCell>
     <TableHeadCell>Pseudo</TableHeadCell>
@@ -36,4 +36,6 @@
   {/each}
   </TableBody>
 </Table>
+</div>
+
 <DarkMode />

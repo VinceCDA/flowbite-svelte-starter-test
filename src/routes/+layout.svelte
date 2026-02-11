@@ -1,24 +1,93 @@
 <script lang="ts">
 	import '../app.css';
+import { Sidebar, SidebarButton, SidebarBrand, SidebarCta, SidebarDropdownItem, SidebarDropdownWrapper, SidebarGroup, SidebarItem, SidebarWrapper, uiHelpers } from "flowbite-svelte";
+  import { ChartOutline, GridSolid, MailBoxSolid, UserSolid } from "flowbite-svelte-icons";
+  import { page } from "$app/state";
+   let activeUrl = $state(page.url.pathname);
+  const demoSidebarUi = uiHelpers();
+  let isDemoOpen = $state(false);
+  const closeDemoSidebar = demoSidebarUi.close;
+  $effect(() => {
+    isDemoOpen = demoSidebarUi.isOpen;
+    activeUrl = page.url.pathname;
+  });
+  const spanClass = "flex-1 ms-3 whitespace-nowrap";
+  const activeClass = "flex items-center p-2 text-base font-normal text-white bg-primary-600 dark:bg-primary-700 rounded-lg dark:text-white hover:bg-primary-800 dark:hover:bg-primary-800";
+  const nonActiveClass = "flex items-center p-2 text-base font-normal text-green-900 rounded-lg dark:text-white hover:bg-green-100 dark:hover:bg-green-700";
 	import { Navbar, NavBrand, NavLi, NavUl, NavHamburger } from "flowbite-svelte";
 	
 	let { children, data } = $props();
 	
 </script>
-	<Navbar>
-  <NavBrand href="/">
-    <img src="https://as1.ftcdn.net/v2/jpg/03/54/65/92/1000_F_354659231_MHG0IVHT9Tswo6uXRGbJVO9OIhcmEDBQ.jpg" class="me-3 h-6 sm:h-9" alt="Flowbite Logo" />
-    <span class="self-center text-xl font-semibold whitespace-nowrap dark:text-white">Flowbite</span>
-  </NavBrand>
-  <NavHamburger />
-  <NavUl>
-    <NavLi href="/">Home</NavLi>
-    <NavLi href="/about">About</NavLi>
-    <NavLi href="/docs/components/navbar">Navbar</NavLi>
-    <NavLi href="/pricing">Pricing</NavLi>
-    <NavLi href="/contact">Contact</NavLi>
-  </NavUl>
-</Navbar>
-	{@render children()}
 
+<header>
+  <Navbar fluid={true} class="sticky start-0 top-0 z-20 w-full bg-white px-2 py-2.5 sm:px-4 dark:bg-gray-800">
+    <NavBrand href="/">
+      <img src="/images/flowbite-svelte-icon-logo.svg" class="me-3 h-6 sm:h-9" alt="Flowbite Logo" />
+      <span class="self-center text-xl font-semibold whitespace-nowrap dark:text-white">Flowbite</span>
+    </NavBrand>
+    <NavHamburger />
+    <NavUl>
+      <NavLi href="/">Home</NavLi>
+      <NavLi href="/about">About</NavLi>
+      <NavLi href="/docs/components/navbar">Navbar</NavLi>
+      <NavLi href="/pricing">Pricing</NavLi>
+      <NavLi href="/contact">Contact</NavLi>
+    </NavUl>
+  </Navbar>
+</header>
+
+
+
+<SidebarButton onclick={demoSidebarUi.toggle} class="mb-2" />
+<div>
+  <Sidebar
+    {activeUrl}
+    backdrop={false}
+    isOpen={isDemoOpen}
+    closeSidebar={closeDemoSidebar}
+    params={{ x: -50, duration: 50 }}
+    nonActiveClass={nonActiveClass}
+    activeClass={activeClass}
+    position="absolute"
+    class="z-50 h-full"
+  >
+    <SidebarGroup>
+      <SidebarItem label="Dashboard" href="/">
+        {#snippet icon()}
+          <ChartOutline class="h-5 w-5 text-gray-500 transition duration-75 group-hover:text-gray-900 dark:text-gray-400 dark:group-hover:text-white" />
+        {/snippet}
+      </SidebarItem>
+      <SidebarItem label="Kanban" {spanClass} href="/tt">
+        {#snippet icon()}
+          <GridSolid class="h-5 w-5 text-gray-500 transition duration-75 group-hover:text-gray-900 dark:text-gray-400 dark:group-hover:text-white" />
+        {/snippet}
+        {#snippet subtext()}
+          <span class="ms-3 inline-flex items-center justify-center rounded-full bg-gray-200 px-2 text-sm font-medium text-gray-800 dark:bg-gray-700 dark:text-gray-300">Pro</span>
+        {/snippet}
+      </SidebarItem>
+      <SidebarItem label="Inbox" {spanClass} href="/ss">
+        {#snippet icon()}
+          <MailBoxSolid class="h-5 w-5 text-gray-500 transition duration-75 group-hover:text-gray-900 dark:text-gray-400 dark:group-hover:text-white" />
+        {/snippet}
+        {#snippet subtext()}
+          <span class="bg-primary-200 text-primary-600 dark:bg-primary-900 dark:text-primary-200 ms-3 inline-flex h-3 w-3 items-center justify-center rounded-full p-3 text-sm font-medium">3</span>
+        {/snippet}
+      </SidebarItem>
+      <SidebarItem label="Sidebar" href="/docs/components/sidebar">
+        {#snippet icon()}
+          <UserSolid class="text-primary-500 h-5 w-5 transition duration-75 " />
+        {/snippet}
+      </SidebarItem>
+    </SidebarGroup>
+  </Sidebar>
+</div>
+
+
+  <div>
+{@render children()}
+
+  </div>
+
+	
 
